@@ -1,0 +1,6 @@
+*.zip
+node_modules/
+auth/
+download/
+*.log
+.DS_Store
