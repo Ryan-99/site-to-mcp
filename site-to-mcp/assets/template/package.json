@@ -1,0 +1,25 @@
+{
+  "name": "__PREFIX___mcp",
+  "version": "0.1.0",
+  "description": "__TITLE__ 的 MCP 服务器（stdio）",
+  "type": "module",
+  "main": "server.mjs",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "cli": "node cli.mjs",
+    "check": "node tools/mcp-check.mjs",
+    "check:offline": "node tools/offline.mjs",
+    "selfcheck": "node tools/selfcheck.mjs",
+    "probe": "node tools/probe.mjs",
+    "login-diagnose": "node tools/login-diagnose.mjs",
+    "register": "node tools/register.mjs",
+    "package": "node tools/build-package.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "cheerio": "^1.2.0",
+    "playwright-core": "1.58.2",
+    "zod": "^3.25.0"
+  }
+}
