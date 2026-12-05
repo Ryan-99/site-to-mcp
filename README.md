@@ -20,8 +20,7 @@
   <a href="#三分钟用起来">三分钟用起来</a> ·
   <a href="#它解决什么">它解决什么</a> ·
   <a href="#和自己写一个-mcp-比">和手写比</a> ·
-  <a href="#怎么保证写操作不出事">写操作怎么守住</a> ·
-  <a href="#star-history">Star</a>
+  <a href="#怎么保证写操作不出事">写操作怎么守住</a>
 </p>
 
 <p align="center"><em>English below · <a href="#english">skip to English</a></em></p>
@@ -30,9 +29,7 @@
 
 对公司 OA、工单、知识库、审批、文档站说一句「查一下我名下没处理的」，Agent 自己登录、自己查、把结果整理好给你。要它改数据时，它先把将要提交的内容摊开，你点头才发出去。
 
-这是一个给 Agent 用的技能，不是又一个要你填配置的框架。你说「把这个站封装成 MCP」，它按仓库里的流程把站点做成你电脑上的工具，并带上登录、只读边界、确认闸门、验证和安装包。
-
-如果它省过你的事，点一下右上角的 **Star**。后面的站点配方和版本说明都记在这个仓库里。
+这是一个给 Agent 用的技能。你说「把这个站封装成 MCP」，它按仓库里的流程把站点做成你电脑上的工具，并带上登录、只读边界、确认闸门、验证和安装包。
 
 ## 三分钟用起来
 
@@ -74,7 +71,7 @@ node scripts/mock-site.mjs
 
 ## 它解决什么
 
-每天重复打开的站，值得封一次。封完之后是这样：
+封完之后：
 
 | 你说 | Agent 做 |
 |---|---|
@@ -102,8 +99,6 @@ node scripts/mock-site.mjs
 | 交付前有没有漏 | 靠手点 | 一条命令：静态检查 → 离线核对 → 按客户端方式联调 |
 
 ## 怎么保证写操作不出事
-
-写操作是这个仓库和「让模型自己调 HTTP」之间的差别。
 
 1. **只走登记过的接口。** 方法和路径以站点设定为准，工具改不了。
 2. **先预览，你同意了才提交。** 客户端能弹窗，就弹窗请你点同意。不能弹窗，预览末尾有一个 8 位确认码，10 分钟内、只能用一次。`confirm=true` 不算同意。确认码是按「要提交的内容」算的，标题或编号变了，旧码对不上，不会把你没看过的内容发出去。
@@ -172,15 +167,13 @@ node tools/verify.mjs
 
 ## 参与
 
-欢迎把用的过程记成 Issue，一句话就够，例如「封了一个要门户登录的工单系统，探活接口是 /api/me」。不用写内网地址、账号和接口细节。
+用过之后可以开 Issue，例如「封了一个要门户登录的工单系统，探活接口是 /api/me」。不用写内网地址、账号和接口细节。
 
 也可以直接提 Pull Request：某个登录方式没覆盖到、某条报错看不懂、参考文档和代码对不上。改底座之后跑 `node tools/offline.mjs`（在用 `init.mjs` 生成的项目里）。
 
 讨论和想法用 [Discussions](https://github.com/Ryan-99/site-to-mcp/discussions)，缺陷用 [Issues](https://github.com/Ryan-99/site-to-mcp/issues)。
 
 ## Star History
-
-这个图会跟着 Star 长出来。觉得「下次封站不用从头写了」，就给一颗 Star，也把仓库转给还在手写登录态的人。
 
 <a href="https://star-history.com/#Ryan-99/site-to-mcp&Date">
   <picture>
@@ -200,10 +193,8 @@ The agent logs in for you and can query, read, download, and view images. Anythi
 git clone https://github.com/Ryan-99/site-to-mcp.git ~/.agents/skills/site-to-mcp
 ```
 
-Open a new chat and say: “Wrap https://example.com as an MCP.” Requires Node.js 20+, and Edge or Chrome for browser login. The server speaks stdio only, on purpose.
-
-MIT licensed. Stars and “I wrapped a ___ system” issues help others find it.
+Open a new chat and say: “Wrap https://example.com as an MCP.” Requires Node.js 20+, and Edge or Chrome for browser login. The server is local stdio only.
 
 ## 许可证
 
-[MIT](LICENSE)。可以自己用、改、发给同事。使用网站时遵守那个站自己的条款。
+[MIT](LICENSE)。使用网站时遵守那个站自己的条款。
